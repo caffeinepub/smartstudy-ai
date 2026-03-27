@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   SmartStudy AI — Design Tokens (OKLCH)
+   Dark-mode-first: space-age deep purple + neon accents
+   ===================================================== */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* Light mode (fallback — app is dark-first) */
+    --background: 0.97 0.008 280;
+    --foreground: 0.12 0.02 280;
+    --card: 0.99 0.004 280;
+    --card-foreground: 0.12 0.02 280;
+    --popover: 0.99 0.004 280;
+    --popover-foreground: 0.12 0.02 280;
+    --primary: 0.55 0.22 290;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.93 0.015 280;
+    --secondary-foreground: 0.25 0.05 280;
+    --muted: 0.93 0.01 280;
+    --muted-foreground: 0.5 0.04 280;
+    --accent: 0.72 0.24 196;
+    --accent-foreground: 0.08 0.02 280;
+    --destructive: 0.62 0.24 27;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.88 0.02 280;
+    --input: 0.88 0.02 280;
+    --ring: 0.55 0.22 290;
+    --chart-1: 0.58 0.23 290;
+    --chart-2: 0.68 0.22 196;
+    --chart-3: 0.72 0.2 150;
+    --chart-4: 0.75 0.2 60;
+    --chart-5: 0.65 0.22 27;
+    --sidebar: 0.97 0.008 280;
+    --sidebar-foreground: 0.12 0.02 280;
+    --sidebar-primary: 0.55 0.22 290;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.93 0.015 280;
+    --sidebar-accent-foreground: 0.25 0.05 280;
+    --sidebar-border: 0.88 0.02 280;
+    --sidebar-ring: 0.55 0.22 290;
+
+    /* Custom tokens */
+    --neon: 0.78 0.25 196;
+    --neon-purple: 0.65 0.28 290;
+    --glow: 0.55 0.22 290;
+    --surface-1: 0.97 0.008 280;
+    --surface-2: 0.93 0.015 280;
+  }
+
+  .dark {
+    /* Deep space background */
+    --background: 0.1 0.025 285;
+    /* Near-white text */
+    --foreground: 0.96 0.008 285;
+    /* Card slightly lighter */
+    --card: 0.145 0.03 285;
+    --card-foreground: 0.96 0.008 285;
+    --popover: 0.18 0.035 285;
+    --popover-foreground: 0.96 0.008 285;
+    /* Vivid violet primary */
+    --primary: 0.62 0.26 290;
+    --primary-foreground: 0.99 0 0;
+    /* Subtle purple secondary */
+    --secondary: 0.2 0.045 285;
+    --secondary-foreground: 0.96 0.008 285;
+    --muted: 0.18 0.035 285;
+    --muted-foreground: 0.6 0.05 285;
+    /* Cyan accent */
+    --accent: 0.72 0.22 196;
+    --accent-foreground: 0.08 0.02 285;
+    --destructive: 0.65 0.22 27;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.25 0.04 285;
+    --input: 0.22 0.04 285;
+    --ring: 0.62 0.26 290;
+    /* Charts */
+    --chart-1: 0.62 0.26 290;
+    --chart-2: 0.72 0.22 196;
+    --chart-3: 0.72 0.2 150;
+    --chart-4: 0.78 0.2 75;
+    --chart-5: 0.65 0.22 27;
+    --sidebar: 0.12 0.03 285;
+    --sidebar-foreground: 0.96 0.008 285;
+    --sidebar-primary: 0.62 0.26 290;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.18 0.035 285;
+    --sidebar-accent-foreground: 0.96 0.008 285;
+    --sidebar-border: 0.25 0.04 285;
+    --sidebar-ring: 0.62 0.26 290;
+
+    /* Custom tokens */
+    --neon: 0.78 0.25 196;
+    --neon-purple: 0.65 0.28 290;
+    --glow: 0.62 0.26 290;
+    --surface-1: 0.1 0.025 285;
+    --surface-2: 0.145 0.03 285;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+/* =====================================================
+   Utility classes
+   ===================================================== */
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  .font-body {
+    font-family: "Outfit", system-ui, sans-serif;
+  }
+  .font-mono {
+    font-family: "Geist Mono", monospace;
+  }
+
+  /* Neon glow effects */
+  .glow-purple {
+    box-shadow: 0 0 20px oklch(var(--primary) / 0.35), 0 0 60px
+      oklch(var(--primary) / 0.12);
+  }
+  .glow-cyan {
+    box-shadow: 0 0 20px oklch(var(--neon) / 0.4), 0 0 60px
+      oklch(var(--neon) / 0.15);
+  }
+  .text-glow {
+    text-shadow: 0 0 20px oklch(var(--primary) / 0.6);
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 20px oklch(var(--neon) / 0.7);
+  }
+
+  /* Grid background pattern */
+  .grid-bg {
+    background-image: linear-gradient(
+        oklch(var(--border) / 0.5) 1px,
+        transparent 1px
+      ), linear-gradient(90deg, oklch(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: oklch(var(--card) / 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid oklch(var(--border) / 0.6);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)),
+      oklch(var(--neon))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--border)) transparent;
+  }
+
+  /* Safe area bottom padding for mobile nav */
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 4rem);
+  }
+
+  /* Card hover state */
+  .card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px oklch(var(--primary) / 0.18);
+  }
+}
+
+/* Bottom nav safe area */
+.bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Pomodoro ring animation */
+@keyframes spin-cw {
+  from {
+    stroke-dashoffset: 283;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Pulse animation for active session */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(var(--primary) / 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px oklch(var(--primary) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(var(--primary) / 0);
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(var(--muted)) 25%,
+    oklch(var(--border)) 50%,
+    oklch(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Focus visible ring */
+:focus-visible {
+  outline: 2px solid oklch(var(--ring));
+  outline-offset: 2px;
+}
